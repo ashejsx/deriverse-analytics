@@ -52,7 +52,7 @@ export default function LandingPage() {
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] leading-tight tracking-tight mb-6">
           Master your trades with{" "}
-          <span className="bg-gradient-to-r from-[var(--accent)] to-[var(--chart-2)] bg-clip-text text-transparent">
+          <span className="text-[var(--accent)]">
             real analytics
           </span>
         </h1>

@@ -60,10 +60,21 @@ export const useJournalStore = create<JournalState>((set, get) => ({
             const stored = localStorage.getItem(key);
             if (stored) {
                 const data = JSON.parse(stored);
-                set({
-                    entries: data.entries || [],
-                    tags: data.tags || [...DEFAULT_TAGS],
-                });
+
+                // Validate shape before trusting localStorage contents
+                const entries = Array.isArray(data.entries)
+                    ? data.entries.filter(
+                        (e: unknown) =>
+                            typeof e === 'object' &&
+                            e !== null &&
+                            'id' in e &&
+                            'tradeId' in e &&
+                            'notes' in e
+                    )
+                    : [];
+                const tags = Array.isArray(data.tags) ? data.tags : [...DEFAULT_TAGS];
+
+                set({ entries, tags });
             }
         } catch {
             console.warn('Failed to load journal data from localStorage');

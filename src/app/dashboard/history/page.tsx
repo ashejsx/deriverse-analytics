@@ -35,19 +35,23 @@ export default function HistoryPage() {
                 <button
                     className="flex items-center gap-2 px-4 py-2 text-sm bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg text-[var(--text-secondary)] hover:border-[var(--accent)] transition-colors"
                     onClick={() => {
+                        // Wrap values in quotes and escape embedded quotes to
+                        // prevent CSV-injection (e.g. fields starting with =, +, -, @).
+                        const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+
                         const csv = [
-                            ['Symbol', 'Direction', 'Entry', 'Exit', 'Size', 'Leverage', 'PnL', 'Fees', 'Date', 'TX'].join(','),
+                            ['Symbol', 'Direction', 'Entry', 'Exit', 'Size', 'Leverage', 'PnL', 'Fees', 'Date', 'TX'].map(esc).join(','),
                             ...trades.map(t => [
-                                t.symbol,
-                                t.direction,
-                                t.entryPrice.toFixed(4),
-                                t.exitPrice?.toFixed(4) ?? '',
-                                t.size.toFixed(4),
-                                t.leverage,
-                                t.realizedPnl.toFixed(2),
-                                t.fees.total.toFixed(2),
-                                new Date(t.entryTimestamp).toISOString(),
-                                t.txSignature,
+                                esc(t.symbol),
+                                esc(t.direction),
+                                esc(t.entryPrice.toFixed(4)),
+                                esc(t.exitPrice?.toFixed(4) ?? ''),
+                                esc(t.size.toFixed(4)),
+                                esc(t.leverage),
+                                esc(t.realizedPnl.toFixed(2)),
+                                esc(t.fees.total.toFixed(2)),
+                                esc(new Date(t.entryTimestamp).toISOString()),
+                                esc(t.txSignature),
                             ].join(','))
                         ].join('\n');
 

@@ -33,6 +33,16 @@ Built for the [Superteam Deriverse Bounty](https://earn.superteam.fun/).
 - **Icons**: Lucide React
 - **PDF Export**: html2canvas + jsPDF
 
+## 🔒 Security & Privacy
+
+- **Client-Side Only**: No backend server, no database. Your data never leaves your browser (except for RPC calls to public Solana nodes).
+- **No Private Keys**: The app only reads public on-chain data. It *never* asks for your private keys or seed phrases.
+- **Sanitized Exports**: CSV exports are protected against formula injection attacks.
+- **Hardened Config**: 
+  - Strict Content Security Policy (CSP) headers.
+  - RPC response validation to prevent data corruption.
+  - LocalStorage runtime shape checking.
+
 ## 🚀 Getting Started
 
 1. **Clone the repo**

@@ -35,7 +35,7 @@ export function Header({ onMobileMenuToggle, title }: HeaderProps) {
                 </button>
                 <ThemeToggle />
                 <div className="hidden md:flex items-center gap-2 ml-2 pl-2 border-l border-[var(--border)]">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--chart-2)] flex items-center justify-center text-white text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-[var(--accent)] flex items-center justify-center text-white text-xs font-bold">
                         D
                     </div>
                 </div>

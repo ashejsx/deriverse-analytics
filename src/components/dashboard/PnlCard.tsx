@@ -15,8 +15,8 @@ export function PnlCard({ totalPnl, totalPnlPercent, totalTrades }: PnlCardProps
     return (
         <div
             className={`relative overflow-hidden rounded-xl border p-6 ${isPositive
-                    ? 'bg-gradient-to-br from-[var(--profit-muted)] to-[var(--bg-secondary)] border-[var(--profit)]/20'
-                    : 'bg-gradient-to-br from-[var(--loss-muted)] to-[var(--bg-secondary)] border-[var(--loss)]/20'
+                ? 'bg-[var(--profit-muted)] border-[var(--profit)]/20'
+                : 'bg-[var(--loss-muted)] border-[var(--loss)]/20'
                 }`}
         >
             <div className="flex items-start justify-between">

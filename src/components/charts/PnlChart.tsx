@@ -27,16 +27,6 @@ export function PnlChart({ trades }: PnlChartProps) {
         <div className="w-full h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                    <defs>
-                        <linearGradient id="pnlGradientPos" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#22c55e" stopOpacity={0.3} />
-                            <stop offset="95%" stopColor="#22c55e" stopOpacity={0} />
-                        </linearGradient>
-                        <linearGradient id="pnlGradientNeg" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3} />
-                            <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
-                        </linearGradient>
-                    </defs>
                     <CartesianGrid
                         strokeDasharray="3 3"
                         stroke="var(--border)"
@@ -86,7 +76,7 @@ export function PnlChart({ trades }: PnlChartProps) {
                         dataKey="cumulativePnl"
                         stroke={data[data.length - 1]?.cumulativePnl >= 0 ? '#22c55e' : '#ef4444'}
                         strokeWidth={2}
-                        fill={`url(#${data[data.length - 1]?.cumulativePnl >= 0 ? 'pnlGradientPos' : 'pnlGradientNeg'})`}
+                        fill={data[data.length - 1]?.cumulativePnl >= 0 ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)'}
                     />
                 </AreaChart>
             </ResponsiveContainer>

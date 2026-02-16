@@ -16,6 +16,7 @@ export const solanaAdapter: DataAdapter = {
                     method: 'getHealth',
                 }),
             });
+            if (!response.ok) return false;
             const data = await response.json();
             return data.result === 'ok';
         } catch {
@@ -53,8 +54,19 @@ export const solanaAdapter: DataAdapter = {
                 }),
             });
 
+            if (!response.ok) {
+                console.error(`[Solana Adapter] RPC returned HTTP ${response.status}`);
+                return [];
+            }
+
             const data = await response.json();
-            if (!data.result || data.result.length === 0) {
+
+            if (data.error) {
+                console.error('[Solana Adapter] RPC error:', data.error.message ?? data.error);
+                return [];
+            }
+
+            if (!Array.isArray(data.result) || data.result.length === 0) {
                 console.warn('[Solana Adapter] No Deriverse accounts found for wallet');
                 return [];
             }
